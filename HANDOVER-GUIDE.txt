@@ -1,0 +1,15 @@
+IDEAL QUIZ — HANDOVER PACKAGE
+
+This archive contains the full source and generated Worker deployment build of the latest published version (version 2, including the Owner Dashboard authentication fix).
+
+To run locally:
+1. Extract the IDEAL-QUIZ folder.
+2. Install Node.js 24+.
+3. Open a terminal in that folder and run npm run dev.
+4. Open http://localhost:5173. The local QA server uses an in-memory test database; the development-only PIN is documented in README.md.
+5. Run npm test to validate the workflows or npm run build to regenerate dist.
+
+Production hosting:
+The application is built for a Cloudflare Worker with D1 (DB) and R2 (BUCKET). The schema migration is in drizzle. The original site-specific configuration is included for reference; when setting up a separate Site or deployment, use your own project and database bindings, and configure a new secret OWNER_INITIAL_PIN. Do not use the original Site's project ID for a new independent deployment. The local test PIN is not a production credential.
+
+This is a source/build archive, not a backup of the existing hosted D1 database or R2 files. Existing live student records, uploaded materials, results, owner credentials, session tokens, Git history and hosting secrets are not included.
